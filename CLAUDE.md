@@ -39,7 +39,7 @@ Distributed via `/plugin marketplace add emiperez95/cc-toolkit`
 | Agent | heimdall-pr-guardian | Monitors PR status and comments |
 | Agent | hermes-pr-courier | Collects PR content and metadata |
 | Agent | minerva-notion-oracle | Searches Notion workspaces |
-| Command | gemini | Large codebase analysis via Gemini CLI |
+| Command | gemini | Large codebase analysis with Gemini via Antigravity CLI (`agy`) |
 | Command | codex | OpenAI Codex CLI with local and cloud execution |
 | Command | memory-compact | Compact and reorganize Claude Code memory files |
 | Command | pr-status | Get all open PRs with CI state, reviews, and freshness |
@@ -196,15 +196,15 @@ rclone config                                  # Setup: name 'gdrive', scope rea
 rclone backend copyid gdrive: {FILE_ID} /tmp/  # Download
 ```
 
-### Gemini CLI
+### Antigravity CLI (Gemini)
 ```bash
-gemini -p "@src/ Analyze architecture"         # @ includes files/dirs
+agy --mode plan -p "@src/ Analyze architecture" </dev/null   # flags before -p; plan = read-only
 ```
 
 ### Codex CLI
 ```bash
 codex exec "Your prompt here"                  # Local execution
-codex exec --full-auto "Fix lint errors"       # Skip approvals
+codex exec --sandbox workspace-write "Fix lint errors"  # Allow edits in the workspace
 codex cloud exec --env ENV --attempts 3 "msg"  # Parallel cloud execution
 ```
 
@@ -233,6 +233,6 @@ acli jira auth status            # Atlassian CLI
 
 # Optional (for specific plugins)
 rclone listremotes               # Should show gdrive:
-gemini --version                 # Gemini CLI
+agy --version                    # Antigravity CLI (Gemini)
 codex --version                  # Codex CLI
 ```
