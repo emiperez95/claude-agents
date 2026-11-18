@@ -115,6 +115,8 @@ func serialize(_ r: EKReminder) -> [String: Any] {
         "priority": numToPri(r.priority),
         "notes": (r.notes.flatMap { $0.isEmpty ? nil : $0 }) ?? NSNull(),
         "created": isoOrNull(r.creationDate),
+        "modified": isoOrNull(r.lastModifiedDate),
+        "completedAt": isoOrNull(r.completionDate),
     ]
 }
 
