@@ -17,6 +17,7 @@ This repository is a **private workspace** for developing and managing Claude Co
 │   ├── agents/*/agents/*.md        # Public agents (nested plugin format)
 │   ├── commands/*/commands/*.md    # Public commands (nested plugin format)
 │   ├── skills/*/skills/*/SKILL.md  # Public skills (nested plugin format)
+│   ├── hooks/*/hooks/hooks.json    # Public hook plugins (installed via /plugin)
 │   └── .claude-plugin/marketplace.json
 ├── agents/                         # Private agents (flat files)
 ├── commands/                       # Private commands (flat files)
@@ -43,8 +44,9 @@ Distributed via `/plugin marketplace add emiperez95/cc-toolkit`
 | Command | codex | OpenAI Codex CLI with local and cloud execution |
 | Command | memory-compact | Compact and reorganize Claude Code memory files |
 | Command | pr-status | Get all open PRs with CI state, reviews, and freshness |
-| Skill | athena-pr-reviewer-workflow | PR reviewer — 7 Opus specialists + Sonnet batched verifiers + Sonnet synthesis, runs in a background workflow to keep main-thread context clean |
+| Skill | athena-pr-reviewer-workflow | PR reviewer — 7 Claude specialists + Codex and Gemini external reviewers + batched verifiers + synthesis, runs in a background workflow to keep main-thread context clean |
 | Skill | harvest-timesheet | Automate Harvest timesheet from Google Calendar |
+| Hook | workflow-model-tiering | PreToolUse hook on the Workflow tool: every `agent()` call must set `model:` and `effort:`. Installed as a plugin (`/plugin install workflow-model-tiering@cc-toolkit`), not by `install-agents.sh` |
 
 ### Private Plugins (root level)
 Personal use only, not distributed
@@ -156,9 +158,10 @@ Each plugin follows this format:
 **Athena PR Reviewer (Workflow Edition)** - The PR reviewer. The full pipeline runs inside a background Workflow, keeping reviewer agents out of main-thread context; the main thread sees only the curated structured report. Default for any "review PR X" / "review this branch" / "review CSD-123" request, plus explicit "workflow review", "background review", or `/athena-workflow`.
 
 **Key Features:**
-- 7 Claude specialists pinned to Opus (where reviewer quality matters)
-- 7 batched verifiers pinned to Sonnet (one per reviewer, narrow hallucination filter)
-- 1 synthesis pass on Sonnet groups findings across reviewers and assigns emergent themes
+- 7 Claude specialists on Fable at low effort
+- 2 external reviewers (Codex CLI, Gemini via Antigravity CLI) for a second-model opinion; skipped with a reason when a CLI is unavailable
+- Batched verifiers on Fable at low effort (one per reviewer, narrow hallucination filter)
+- 1 synthesis pass on Fable at low effort groups findings across reviewers and assigns emergent themes; gather, the external-reviewer wrappers and the report save run on Haiku at low effort
 - Cross-reviewer agreement triggers severity priority-boost
 - Verifier verdicts: VERIFIED / PARTIAL (real but inaccurate, surfaced) / REJECTED (hallucination, hidden)
 - Annotated diff with explicit line numbers for accurate references
