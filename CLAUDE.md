@@ -46,7 +46,7 @@ Distributed via `/plugin marketplace add emiperez95/cc-toolkit`
 | Command | pr-status | Get all open PRs with CI state, reviews, and freshness |
 | Skill | athena-pr-reviewer-workflow | PR reviewer — 7 Claude specialists + Codex and Gemini external reviewers + batched verifiers + synthesis, runs in a background workflow to keep main-thread context clean |
 | Skill | harvest-timesheet | Automate Harvest timesheet from Google Calendar |
-| Hook | workflow-model-tiering | PreToolUse hook on the Workflow tool: every `agent()` call must set `model:` and `effort:`. Installed as a plugin (`/plugin install workflow-model-tiering@cc-toolkit`), not by `install-agents.sh` |
+| Hook | workflow-model-tiering | PreToolUse hook on the Workflow and Agent tools: every `agent()` call and every Agent-tool call (except a fork) must set `model` and `effort`. Installed as a plugin (`/plugin install workflow-model-tiering@cc-toolkit`), not by `install-agents.sh` |
 
 ### Private Plugins (root level)
 Personal use only, not distributed
