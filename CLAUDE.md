@@ -133,7 +133,7 @@ Each plugin follows this format:
 ### Key Design Principles
 1. **Pure Information Gathering**: Agents collect data without analysis
 2. **Proactive Triggering**: Activate on keyword mentions
-3. **Model Optimization**: Sonnet for cost efficiency, Opus for orchestration
+3. **Model Optimization**: Sonnet at low effort for well-defined work, Opus at high effort for judgment
 
 ## Agent Capabilities
 
@@ -158,10 +158,10 @@ Each plugin follows this format:
 **Athena PR Reviewer (Workflow Edition)** - The PR reviewer. The full pipeline runs inside a background Workflow, keeping reviewer agents out of main-thread context; the main thread sees only the curated structured report. Default for any "review PR X" / "review this branch" / "review CSD-123" request, plus explicit "workflow review", "background review", or `/athena-workflow`.
 
 **Key Features:**
-- 7 Claude specialists on Fable at low effort
+- 7 Claude specialists on Opus at high effort
 - 2 external reviewers (Codex CLI, Gemini via Antigravity CLI) for a second-model opinion; skipped with a reason when a CLI is unavailable
-- Batched verifiers on Fable at low effort (one per reviewer, narrow hallucination filter)
-- 1 synthesis pass on Fable at low effort groups findings across reviewers and assigns emergent themes; gather, the external-reviewer wrappers and the report save run on Haiku at low effort
+- Batched verifiers on Opus at high effort (one per reviewer, narrow hallucination filter)
+- 1 synthesis pass on Opus at high effort groups findings across reviewers and assigns emergent themes; gather, the external-reviewer wrappers and the report save run on Haiku at low effort
 - Cross-reviewer agreement triggers severity priority-boost
 - Verifier verdicts: VERIFIED / PARTIAL (real but inaccurate, surfaced) / REJECTED (hallucination, hidden)
 - Annotated diff with explicit line numbers for accurate references
