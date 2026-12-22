@@ -95,6 +95,20 @@ cd ..
 git add cc-toolkit && git commit -m "Update cc-toolkit submodule"
 ```
 
+## Skills Also Published Elsewhere
+
+Some of our skills have a copy in a repo outside this workspace. When you change our copy, the external one must follow:
+
+1. In the same task, check the external copy and any open PR on it.
+2. Prepare the update. Merge our change in and keep what the external copy has on purpose (its own frontmatter, install steps and options). Run our tests against it.
+3. Ask for permission before you push to the external repo or edit a PR there.
+
+| Skill | Our copy | External copy |
+|---|---|---|
+| workflow-model-tiering | `cc-toolkit/hooks/workflow-model-tiering/` | A company skills repo. This repo is public, so its name is in Claude's memory for this project, not here |
+
+Add a row when a skill is published somewhere else.
+
 ## Promoting/Demoting Plugins
 
 **Promote** (private → public):
