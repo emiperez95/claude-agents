@@ -1,0 +1,3 @@
+The author wrote this text. Its meaning and structure are settled. Find the sentences that a reader would have to read twice, or could read in two ways: unclear reference, a missing word, an order that hides who does what, a term used before it is explained, a grammar or spelling error, wording that does not sound natural in the language of the text.
+
+Leave the author's voice alone. A sentence that is plain, informal or unusual but clear is not a problem. Report at most fifteen, the most confusing first. Quote the sentence in `quote`, leave `source_quote` empty, and in `problem` say what makes it hard to read. Do not write a corrected version. An empty list is a valid answer.

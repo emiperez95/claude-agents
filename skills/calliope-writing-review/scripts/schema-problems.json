@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quote": { "type": "string", "description": "exact words from the draft, or empty when something is missing" },
+          "source_quote": { "type": "string", "description": "exact words from the other passage it clashes with, or empty" },
+          "problem": { "type": "string", "description": "what a careful reader would wrongly believe or not know, and why" },
+          "severity": { "type": "string", "enum": ["high", "medium", "low"] }
+        },
+        "required": ["quote", "source_quote", "problem", "severity"]
+      }
+    }
+  },
+  "required": ["problems"]
+}
