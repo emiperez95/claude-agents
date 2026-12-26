@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["objection", "missing", "support", "angle"] },
+          "about": { "type": "string", "description": "a claim id such as C2, or the brief line it is about" },
+          "point": { "type": "string", "description": "the point itself, in one to three plain sentences" },
+          "matters": { "type": "string", "description": "what this reader would do or believe if it stays unanswered" },
+          "question": { "type": "string", "description": "one question whose answer changes the plan" }
+        },
+        "required": ["kind", "about", "point", "matters", "question"]
+      }
+    }
+  },
+  "required": ["points"]
+}

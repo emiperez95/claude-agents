@@ -47,6 +47,8 @@ The review compares the text with what the author meant, and in testing no revie
 
 If there is no brief, ask for five things in one message, rough words are fine: who the reader is, the main point, what the reader should do, what they are *not* claiming, and how sure they are. Save the answers **in the user's own words** in the shape of `templates/brief.md`. Do not improve them, and do not fill in a gap from the draft: a brief taken from the draft would agree with it.
 
+If nothing is drafted yet, `calliope-pre-writing` is the better start: it helps the user write this brief, and keeps the claims with their support in `plan.md` in the same folder.
+
 If the user wants to go ahead without one, do. The readers then report what they understood, and you ask whether that is what the user meant.
 
 For a `section` review, one outline line per section in the brief ("what the reader knows after it") makes the cold read much more useful.
@@ -59,7 +61,7 @@ python3 $S/scripts/prep.py --draft <file> --slug <slug> --level <level> --profil
   [--section "<heading>"] [--external yes|no] [--previous last|<file>] [--source <path or URL>]...
 ```
 
-- Pass a `--source` for everything the claims rest on: data files, scripts that make the charts, papers, the project folder. **Look for them yourself** near the draft before launching. This is the only check that finds a false statement that the text states consistently.
+- Pass a `--source` for everything the claims rest on: data files, scripts that make the charts, papers, the project folder. **Look for them yourself** near the draft before launching. This is the only check that finds a false statement that the text states consistently. If the folder of the brief has a `plan.md`, pass it too, with the files it names as support.
 - `.md`, `.txt` and `.tex` work directly, in UTF-8. A `.tex` file brings in the files it names with `\input` or `\include`. Export another format to one of these first.
 - Comments are removed before anything is read or sent.
 - When a heading appears more than once, name the part above it too: `--section "Case study > Results"`.
