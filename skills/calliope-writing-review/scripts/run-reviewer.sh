@@ -68,7 +68,8 @@ case "$WHO" in
 try: print("\n".join(m["slug"] for m in json.load(sys.stdin)["models"] if m.get("visibility")=="list"))
 except Exception: pass' | grep -E '^gpt-[0-9.]+-astra$' | sort -V | tail -1)}"
     [[ -n "$MODEL" ]] || skip "no Astra model listed by codex"
-    with_timeout "$TIMEOUT" codex exec -m "$MODEL" -c model_reasoning_effort=high --sandbox read-only \
+    # --disable apps: the sandbox does not cover the account's ChatGPT connectors (Gmail, GitHub, Drive).
+    with_timeout "$TIMEOUT" codex exec --disable apps -m "$MODEL" -c model_reasoning_effort=high --sandbox read-only \
       --skip-git-repo-check --ephemeral --output-schema "$SCHEMA" -o "$RAW" "$PROMPT" </dev/null >"$LOG" 2>&1 || RC=$?
     ;;
   gemini)
